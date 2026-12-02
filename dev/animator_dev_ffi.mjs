@@ -73,7 +73,14 @@ function publish() {
   }
   writeFileSync("public/index.html", page.replace(built, "./app.mjs"));
   copyFileSync("animator.css", "public/animator.css");
-  console.log("Wrote index.html, animator.css, and app.mjs to the public folder.");
+  // GitHub Pages can publish / (root) or /docs, not /public.
+  mkdirSync("docs", { recursive: true });
+  for (const name of ["index.html", "animator.css", "app.mjs"]) {
+    copyFileSync(path.join("public", name), path.join("docs", name));
+  }
+  // Skip Jekyll so Pages serves app.mjs as a plain file.
+  writeFileSync("docs/.nojekyll", "");
+  console.log("Wrote index.html, animator.css, and app.mjs to public/ and docs/.");
 }
 
 export function start(defaultPort) {
