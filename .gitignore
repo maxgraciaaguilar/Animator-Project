@@ -1,0 +1,16 @@
+# Gleam compiler output
+build/
+*.beam
+*.ez
+erl_crash.dump
+
+# macOS
+.DS_Store
+
+# Local assignment bundles
+*.zip
+
+# Local session and server logs
+.provenance/
+.provenance-manifest
+.server_logs/
